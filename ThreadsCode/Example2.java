@@ -30,31 +30,44 @@ package ThreadsCode;
  * }
  **/
 
+class Counter{
+    int count;
+    public synchronized void increment(){
+        count++;
+    }
+}
+
 public class Example2 {
     public static void main(String a[]) {
+
+        Counter c = new Counter();
+
         Runnable obj1 = () -> {
 
-            for (int i = 0; i < 5; i++) {
-                System.out.println("hi");
+            for (int i = 0; i <= 10000; i++) {
+                //System.out.println("hi");
 
-                try {
+                c.increment();
+                /**try {
                     Thread.sleep(10);
                 } catch (InterruptedException e) {
                     // TODO Auto-generated catch block
                     e.printStackTrace();
-                }
+                }**/
             }
         };
         Runnable obj2 = () -> {
 
-            for (int i = 0; i < 5; i++) {
-                System.out.println("hello");
-                try {
+            for (int i = 0; i <= 10000; i++) {
+                c.increment();
+
+                //System.out.println("hello");
+                /** try {
                     Thread.sleep(10);
                 } catch (InterruptedException e) {
                     // TODO Auto-generated catch block
                     e.printStackTrace();
-                }
+                }**/
             }
 
         };
@@ -65,5 +78,20 @@ public class Example2 {
 
         tr1.start();
         tr2.start();
+
+        try {
+            tr1.join();
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        try {
+            tr2.join();
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
+        System.out.println(c.count);
     }
 }
